@@ -1,0 +1,300 @@
+{
+    "title": "Master Law Firm",
+    "hideTitle": false,
+    "id": "MasterLawFirm",
+    "addButton": false,
+    "addLink": "",
+    "pathOption": "",
+    "backButton": false,
+    "component": [
+        {
+            "paging": {
+                "environment": "FoundationR3Url_svc",
+                "apiVersion": "v2",
+                "service": "",
+                "pagingInput": {
+                    "title": "",
+                    "sectionTitle": "",
+                    "querystring": {
+                        "name": "SearchLawFirmPaging"
+                    },
+                    "exportExcel": false,
+                    "component": [
+                        {
+                            "id": "vvendorCodeSearchId",
+                            "type": "textbox",
+                            "label": "Law Firm Code",
+                            "name": "v.vendor_code",
+                            "value": "",
+                            "placeholder": "",
+                            "datatype": "text",
+                            "isRequired": false,
+                            "isReadonly": false,
+                            "useAutofill": false,
+                            "isUppercase": false,
+                            "isCriteriaDataTable": false
+                        },
+                        {
+                            "id": "vvendorNameSearchId",
+                            "type": "textbox",
+                            "label": "Law Firm Name",
+                            "name": "v.vendor_name",
+                            "value": "",
+                            "placeholder": "",
+                            "datatype": "text",
+                            "isRequired": false,
+                            "isReadonly": false,
+                            "useAutofill": false,
+                            "isUppercase": false,
+                            "isCriteriaDataTable": false
+                        },
+                        {
+                            "id": "case when vmrVendorTypeCode = 'p' then 'personal' else 'corporate' endSearchId",
+                            "type": "dropdown",
+                            "label": "Law Firm Type",
+                            "name": "CASE WHEN v.mr_vendor_type_code = 'P' THEN 'Personal' ELSE 'Corporate' END",
+                            "value": "",
+                            "placeholder": "",
+                            "datatype": "text",
+                            "isRequired": false,
+                            "isFromURL": false,
+                            "ddlType": "all",
+                            "isEvent": false,
+                            "isCriteriaDataTable": false,
+                            "items": [
+                                {
+                                    "key": "Personal",
+                                    "value": "Personal"
+                                },
+                                {
+                                    "key": "Corporate",
+                                    "value": "Corporate"
+                                }
+                            ],
+                            "useAutofill": false
+                        },
+                        {
+                            "id": "visActiveSearchId",
+                            "type": "dropdown",
+                            "label": "Is Active",
+                            "name": "v.is_active",
+                            "value": "",
+                            "placeholder": "",
+                            "datatype": "text",
+                            "isRequired": false,
+                            "isFromURL": false,
+                            "ddlType": "all",
+                            "isEvent": false,
+                            "isCriteriaDataTable": false,
+                            "items": [
+                                {
+                                    "key": "1",
+                                    "value": "Yes"
+                                },
+                                {
+                                    "key": "0",
+                                    "value": "No"
+                                }
+                            ],
+                            "useAutofill": false
+                        }
+                    ],
+                    "headerList": [
+                        {
+                            "type": "sort",
+                            "label": "Law Firm Code",
+                            "position": "center",
+                            "name": "v.vendor_code",
+                            "isSelectAll": false
+                        },
+                        {
+                            "type": "sort",
+                            "label": "Law Firm Name",
+                            "position": "left",
+                            "name": "v.vendor_name",
+                            "isSelectAll": false
+                        },
+                        {
+                            "type": "sort",
+                            "label": "Law Firm Type",
+                            "position": "center",
+                            "name": "CASE WHEN v.mr_vendor_type_code = 'P' THEN 'Personal' ELSE 'Corporate' END",
+                            "isSelectAll": false
+                        },
+                        {
+                            "type": "sort",
+                            "label": "Address",
+                            "position": "left",
+                            "name": "addr.addr",
+                            "isSelectAll": false
+                        },
+                        {
+                            "type": "sort",
+                            "label": "Is Active",
+                            "position": "center",
+                            "name": "v.is_active",
+                            "isSelectAll": false
+                        },
+                        {
+                            "type": "label",
+                            "label": "Lawyer",
+                            "position": "center"
+                        },
+                        {
+                            "type": "label",
+                            "label": "Edit",
+                            "position": "center"
+                        }
+                    ],
+                    "bodyList": [
+                        {
+                            "type": "link",
+                            "position": "center",
+                            "property": "LawFirmCode",
+                            "isFlagColor": false,
+                            "target": "_blank",
+                            "path": "VIEW_VENDOR_BRANCH",
+                            "param": [
+                                {
+                                    "type": "VendorId",
+                                    "property": "LawFirmId"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "link",
+                            "position": "left",
+                            "property": "LawFirmName",
+                            "isFlagColor": false,
+                            "target": "_blank",
+                            "path": "VIEW_VENDOR_BRANCH",
+                            "param": [
+                                {
+                                    "type": "VendorId",
+                                    "property": "LawFirmId"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "position": "center",
+                            "property": "LawFirmType",
+                            "isFlagColor": false
+                        },
+                        {
+                            "type": "text",
+                            "position": "left",
+                            "property": "Address",
+                            "isFlagColor": false
+                        },
+                        {
+                            "type": "boolean",
+                            "position": "center",
+                            "property": "IsActive",
+                            "isFlagColor": false
+                        },
+                        {
+                            "type": "action",
+                            "position": "center",
+                            "action": [
+                                {
+                                    "type": "link",
+                                    "path": "/Vendor/Lawyer/Paging",
+                                    "target": "_self",
+                                    "param": [
+                                        {
+                                            "type": "LawFirmCode",
+                                            "property": "LawFirmCode"
+                                        }
+                                    ],
+                                    "property": "",
+                                    "icon": "fa-user"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "action",
+                            "position": "center",
+                            "action": [
+                                {
+                                    "type": "edit",
+                                    "param": [
+                                        {
+                                            "type": "LawFirmCode",
+                                            "property": "LawFirmCode"
+                                        },
+                                        {
+                                            "type": "mode",
+                                            "property": "edit"
+                                        }
+                                    ],
+                                    "path": "/Vendor/LawFirm/Add",
+                                    "icon": "fa-edit"
+                                }
+                            ]
+                        }
+                    ],
+                    "exportAsFileList": []
+                },
+                "criteria": [],
+                "whereValue": [],
+                "fromValue": [],
+                "useIntegration": false,
+                "isHideSearch": false,
+                "isSearched": false,
+                "delay": 1,
+                "isUseCustomApi": false,
+                "customApiQryPaging": ""
+            },
+            "id": "12206e27-74e0-4065-970d-2b6141e71767"
+        }
+    ],
+    "serviceUrl": {
+        "add": {
+            "environment": "",
+            "apiPath": "",
+            "apiUrl": ""
+        },
+        "edit": {
+            "environment": "",
+            "apiPath": "",
+            "apiUrl": ""
+        },
+        "createRfa": {
+            "environment": "",
+            "apiPath": "",
+            "apiUrl": ""
+        }
+    },
+    "isRedirect": false,
+    "redirectOption": "",
+    "redirectLink": "",
+    "hideSubmitButton": false,
+    "hideCancelButton": false,
+    "listBtn": [
+        {
+            "displayName": "Add New Law Firm",
+            "id": "add new law firmId",
+            "key": "",
+            "position": "top",
+            "icon": "",
+            "cssClass": "",
+            "conditions": [],
+            "btnType": "button",
+            "action": {
+                "path": "/Vendor/LawFirm/Add",
+                "type": "link",
+                "target": "_self",
+                "params": []
+            }
+        }
+    ],
+    "onInit": [],
+    "isOverrideSubmit": false,
+    "onSubmit": [],
+    "isOverrideCancel": false,
+    "onCancel": {},
+    "conditionalTitle": [],
+    "persistData": false,
+    "overrideSubmitBtnText": ""
+}

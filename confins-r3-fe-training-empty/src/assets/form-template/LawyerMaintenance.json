@@ -1,0 +1,343 @@
+{
+    "title": "Lawyer Maintenance",
+    "hideTitle": false,
+    "id": "LawyerMaintenance",
+    "addButton": false,
+    "addLink": "",
+    "pathOption": "",
+    "backButton": false,
+    "component": [
+        {
+            "view": {
+                "subsection": {
+                    "subSectionId": "LawFirmInformationId",
+                    "subSectionTitle": "Law Firm Information",
+                    "concatDate": false,
+                    "setDate": "",
+                    "formatDate": "",
+                    "environment": "FoundationR3Url_svc",
+                    "apiVersion": "v1",
+                    "uri": "",
+                    "mainInfoPath": "/Generic/GetDataViewBySQL",
+                    "service": "",
+                    "querystring": {
+                        "name": "viewVendorLawFirm"
+                    },
+                    "reqObj": {},
+                    "mainInfo": [
+                        {
+                            "type": "text",
+                            "label": "Law Firm Code",
+                            "property": "VendorCode",
+                            "position": "left",
+                            "isHide": false,
+                            "customClassLabel": "",
+                            "customClassProperty": ""
+                        },
+                        {
+                            "type": "text",
+                            "label": "Law Firm Name",
+                            "property": "VendorName",
+                            "position": "left",
+                            "isHide": false,
+                            "customClassLabel": "",
+                            "customClassProperty": ""
+                        }
+                    ],
+                    "whereValue": [
+                        "LawFirmCode"
+                    ],
+                    "fromValue": [],
+                    "resObjName": ""
+                }
+            },
+            "id": "80ad6aac-4933-4a29-bbd2-f0a57c196e24"
+        },
+        {
+            "paging": {
+                "environment": "FoundationR3Url_svc",
+                "apiVersion": "v1",
+                "service": "",
+                "pagingInput": {
+                    "title": "",
+                    "sectionTitle": "Search",
+                    "querystring": {
+                        "name": "searchLawyerPaging"
+                    },
+                    "exportExcel": false,
+                    "component": [
+                        {
+                            "id": "empvendorEmpNoSearchId",
+                            "type": "textbox",
+                            "label": "Lawyer No",
+                            "name": "emp.vendor_emp_no",
+                            "value": "",
+                            "placeholder": "Input Lawyer No",
+                            "datatype": "text",
+                            "isRequired": false,
+                            "isReadonly": false,
+                            "useAutofill": false,
+                            "isUppercase": false,
+                            "isCriteriaDataTable": false
+                        },
+                        {
+                            "id": "empvendorEmpNameSearchId",
+                            "type": "textbox",
+                            "label": "Lawyer Name",
+                            "name": "emp.vendor_emp_name",
+                            "value": "",
+                            "placeholder": "Input Lawyer Name",
+                            "datatype": "text",
+                            "isRequired": false,
+                            "isReadonly": false,
+                            "useAutofill": false,
+                            "isUppercase": true,
+                            "isCriteriaDataTable": false
+                        },
+                        {
+                            "id": "empisActiveSearchId",
+                            "type": "dropdown",
+                            "label": "Is Active",
+                            "name": "emp.is_active",
+                            "value": "",
+                            "placeholder": "",
+                            "datatype": "text",
+                            "isRequired": false,
+                            "isFromURL": false,
+                            "ddlType": "all",
+                            "isEvent": false,
+                            "isCriteriaDataTable": false,
+                            "items": [
+                                {
+                                    "key": "1",
+                                    "value": "Yes"
+                                },
+                                {
+                                    "key": "0",
+                                    "value": "No"
+                                }
+                            ],
+                            "useAutofill": false
+                        }
+                    ],
+                    "headerList": [
+                        {
+                            "type": "sort",
+                            "label": "Lawyer No",
+                            "position": "center",
+                            "name": "emp.vendor_emp_no",
+                            "isSelectAll": false
+                        },
+                        {
+                            "type": "sort",
+                            "label": "Lawyer Name",
+                            "position": "left",
+                            "name": "emp.vendor_emp_name",
+                            "isSelectAll": false
+                        },
+                        {
+                            "type": "sort",
+                            "label": "Is Active",
+                            "position": "center",
+                            "name": "emp.is_active",
+                            "isSelectAll": false
+                        },
+                        {
+                            "type": "sort",
+                            "label": "Mobile Phone",
+                            "position": "center",
+                            "name": "emp.mobile_phn_no_1",
+                            "isSelectAll": false
+                        },
+                        {
+                            "type": "label",
+                            "label": "Edit",
+                            "position": "center"
+                        },
+                        {
+                            "type": "label",
+                            "label": "Delete",
+                            "position": "center"
+                        }
+                    ],
+                    "bodyList": [
+                        {
+                            "type": "callback",
+                            "position": "center",
+                            "property": "VendorEmployeeNo",
+                            "isFlagColor": false,
+                            "key": "ViewLawyer"
+                        },
+                        {
+                            "type": "callback",
+                            "position": "left",
+                            "property": "VendorEmployeeName",
+                            "isFlagColor": false,
+                            "key": "ViewLawyer"
+                        },
+                        {
+                            "type": "boolean",
+                            "position": "center",
+                            "property": "IsActive",
+                            "isFlagColor": false
+                        },
+                        {
+                            "type": "text",
+                            "position": "center",
+                            "property": "MobilePhone1",
+                            "isFlagColor": false
+                        },
+                        {
+                            "type": "action",
+                            "position": "center",
+                            "action": [
+                                {
+                                    "type": "edit",
+                                    "param": [
+                                        {
+                                            "type": "LawFirmId",
+                                            "property": "LawFirmId"
+                                        },
+                                        {
+                                            "type": "LawFirmCode",
+                                            "property": "LawFirmCode"
+                                        },
+                                        {
+                                            "type": "LawyerNo",
+                                            "property": "VendorEmployeeNo"
+                                        },
+                                        {
+                                            "type": "mode",
+                                            "property": "edit"
+                                        }
+                                    ],
+                                    "path": "/Vendor/Lawyer/Add",
+                                    "icon": "fa-edit"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "action",
+                            "position": "center",
+                            "action": [
+                                {
+                                    "type": "delete",
+                                    "property": "VendorEmployeeId"
+                                }
+                            ]
+                        }
+                    ],
+                    "exportAsFileList": []
+                },
+                "criteria": [],
+                "whereValue": [
+                    "LawFirmCode"
+                ],
+                "fromValue": [],
+                "useIntegration": false,
+                "isHideSearch": false,
+                "isSearched": false,
+                "delay": 1,
+                "isUseCustomApi": false,
+                "customApiQryPaging": "",
+                "deleteObj": {
+                    "deleteEnvi": "FoundationR3Url_svc",
+                    "deleteApiPath": "/v1/VendorEmp/DeleteVendorEmployeeLawFirm"
+                }
+            },
+            "id": "38ca2f0a-55c7-473b-a457-a3271070e1bf"
+        }
+    ],
+    "serviceUrl": {
+        "add": {
+            "environment": "",
+            "apiPath": "",
+            "apiUrl": ""
+        },
+        "edit": {
+            "environment": "",
+            "apiPath": "",
+            "apiUrl": ""
+        },
+        "createRfa": {
+            "environment": "",
+            "apiPath": "",
+            "apiUrl": ""
+        }
+    },
+    "isRedirect": false,
+    "redirectOption": "",
+    "redirectLink": "",
+    "hideSubmitButton": false,
+    "hideCancelButton": false,
+    "listBtn": [
+        {
+            "displayName": "Add New Lawyer",
+            "id": "add new lawyerId",
+            "key": "",
+            "position": "top",
+            "icon": "",
+            "cssClass": "",
+            "conditions": [],
+            "btnType": "button",
+            "action": {
+                "path": "/Vendor/Lawyer/Add",
+                "type": "link",
+                "target": "_self",
+                "params": [
+                    {
+                        "propName": "LawFirmId",
+                        "propValue": "LawFirmId"
+                    },
+                    {
+                        "propName": "LawFirmCode",
+                        "propValue": "LawFirmCode"
+                    }
+                ]
+            }
+        },
+        {
+            "displayName": "Cancel",
+            "id": "cancelId",
+            "key": "",
+            "position": "bottom",
+            "icon": "",
+            "cssClass": "",
+            "conditions": [],
+            "btnType": "button",
+            "action": {
+                "path": "/Vendor/LawFirm/Paging",
+                "type": "link",
+                "target": "_self",
+                "params": []
+            }
+        }
+    ],
+    "onInit": [
+        {
+            "environment": "FoundationR3Url_svc",
+            "apiPath": "/v1/Vendor/GetVendorByVendorCode",
+            "reqObj": [
+                {
+                    "isFromDict": false,
+                    "propName": "Code",
+                    "propValue": "LawFirmCode"
+                }
+            ],
+            "return": [
+                {
+                    "propName": "LawFirmId",
+                    "propValue": "VendorId"
+                }
+            ],
+            "conditions": []
+        }
+    ],
+    "isOverrideSubmit": false,
+    "onSubmit": [],
+    "isOverrideCancel": false,
+    "onCancel": {},
+    "conditionalTitle": [],
+    "persistData": false,
+    "overrideSubmitBtnText": ""
+}

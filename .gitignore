@@ -1,0 +1,72 @@
+# Dependencies
+node_modules/
+bower_components/
+.npm/
+.pnpm-store/
+
+# Build output and caches
+dist/
+build/
+out-tsc/
+.angular/
+.cache/
+.sass-cache/
+[Bb]in/
+[Oo]bj/
+publish/
+artifacts/
+*.tsbuildinfo
+
+# Tests, logs and temporary files
+coverage/
+TestResults/
+playwright-report/
+test-results/
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+NLog.config
+Nlog-PostgreSQL.config
+Nlog-MySQL.config
+*.pem
+*.key
+*.pfx
+*.p12
+*.publishsettings
+*.pubxml
+.aws/
+.codex/
+.agents/
+.local-backups/
+
+# IDE and operating system files
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+
+# Local database files
+*.mdf
+*.ldf
+*.ndf
+*.db
+*.sqlite
+*.sqlite3
