@@ -4,6 +4,36 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "searchAgreement": {
+      "select": "SELECT a.agrmnt_id AS \"AgrmntId\", a.agrmnt_no AS \"AgrmntNo\", a.agrmnt_dt AS \"AgrmntDt\", d.full_name AS \"DebtorName\", a.ntf_amt AS \"NtfAmt\", a.tenor AS \"Tenor\", a.contract_stat AS \"ContractStat\" ",
+      "from": "FROM agrmnt a LEFT JOIN debtor d ON a.debtor_id = d.debtor_id ",
+      "where": "WHERE a.agrmnt_id IS NOT NULL "
+    },
+    "searchSalesPerson": {
+      "select": "SELECT sp.sales_person_id AS \"SalesPersonId\", sp.sales_nik AS \"SalesNik\", sp.sales_person_name AS \"SalesPersonName\" ",
+      "from": "FROM sales_person sp ",
+      "where": "WHERE sp.sales_person_id IS NOT NULL "
+    },
+    "searchAssetMaster": {
+      "select": "SELECT r.ref_asset_master_id AS \"RefAssetMasterId\", r.asset_name AS \"AssetName\", r.asset_category AS \"AssetCategory\", r.asset_price AS \"AssetPrice\" ",
+      "from": "FROM ref_asset_master r ",
+      "where": "WHERE r.is_active = true "
+    },
+    "searchPendingAgreement": {
+      "select": "SELECT a.agrmnt_id AS \"AgrmntId\", a.agrmnt_no AS \"AgrmntNo\", d.full_name AS \"DebtorName\", a.ntf_amt AS \"NtfAmt\", a.tenor AS \"Tenor\" ",
+      "from": "FROM agrmnt a JOIN debtor d ON a.debtor_id = d.debtor_id ",
+      "where": "WHERE a.contract_stat = 'PAP' "
+    },
+    "searchActiveAgreement": {
+      "select": "SELECT a.agrmnt_id AS \"AgrmntId\", a.agrmnt_no AS \"AgrmntNo\", d.full_name AS \"DebtorName\", a.agrmnt_dt AS \"AgrmntDt\", a.inst_amt AS \"InstAmt\" ",
+      "from": "FROM agrmnt a JOIN debtor d ON a.debtor_id = d.debtor_id ",
+      "where": "WHERE a.contract_stat = 'LIVE' AND (SELECT MAX(b.business_dt) FROM business_dt b) <= (SELECT MIN(i.inst_due_dt) FROM inst_schdl i WHERE i.agrmnt_id = a.agrmnt_id AND i.inst_paid_amt < i.inst_amt) + a.grace_period "
+    },
+    "searchOverdueAgreement": {
+      "select": "SELECT a.agrmnt_id AS \"AgrmntId\", a.agrmnt_no AS \"AgrmntNo\", d.full_name AS \"DebtorName\", a.agrmnt_dt AS \"AgrmntDt\", a.inst_amt AS \"InstAmt\" ",
+      "from": "FROM agrmnt a JOIN debtor d ON a.debtor_id = d.debtor_id ",
+      "where": "WHERE a.contract_stat = 'LIVE' AND (SELECT MAX(b.business_dt) FROM business_dt b) > (SELECT MIN(i.inst_due_dt) FROM inst_schdl i WHERE i.agrmnt_id = a.agrmnt_id AND i.inst_paid_amt < i.inst_amt) + a.grace_period "
     }
   }
 }

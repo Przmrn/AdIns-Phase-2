@@ -7,22 +7,18 @@ import { MatchHeightModule } from "../shared/directives/match-height.directive";
 import { TagInputModule } from 'ngx-chips';
 import { UiSwitchModule } from 'ngx-ui-switch';
 import { AdInsSharedModule } from './adins-module/adins-shared.module';
-import { VehiclePagingComponent } from './vehicle/vehicle-paging/vehicle-paging.component';
 
 @NgModule({
     imports: [
         CommonModule,
-        // AdInsSharedModule,
+        AdInsSharedModule,
         UIComponentsRoutingModule,
         FormsModule,
         ReactiveFormsModule,
         NgbModule,
         MatchHeightModule,
         TagInputModule,
-        // UiSwitchModule
-    ],
-    declarations: [
-
+        UiSwitchModule
     ]
 })
 export class UIComponentsModule { }

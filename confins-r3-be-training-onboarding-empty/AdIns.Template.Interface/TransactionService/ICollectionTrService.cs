@@ -1,5 +1,5 @@
 ﻿using AdIns.Template.DTO.Request.Collection;
-using AdIns.Template.DTO.Response.Generic;
+using AdIns.Template.DTO.Response.Collection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +10,7 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface ICollectionTrService
     {
-        Task<ResponseSuccessObj> SubmitActivity(ReqSubmitActivityObj reqObj);
+        Task<ResCekTagihanObj> CekTagihan(ReqCekTagihanObj req);
+        Task<ResSubmitActivityObj> SubmitActivity(ReqSubmitActivityObj req);
     }
 }

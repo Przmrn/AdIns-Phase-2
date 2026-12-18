@@ -4,6 +4,16 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "viewAgreement": {
+      "select": "SELECT a.agrmnt_id AS \"AgrmntId\", a.agrmnt_no AS \"AgrmntNo\", a.agrmnt_dt AS \"AgrmntDt\", a.grace_period AS \"GracePeriod\", sp.sales_person_name AS \"SalesPersonName\", a.os_principal_amt AS \"OsPrincipalAmt\", a.os_interest_amt AS \"OsInterestAmt\", a.contract_stat AS \"ContractStat\", d.full_name AS \"DebtorName\", a.otr_amt AS \"OtrAmt\", a.downpayment_amt AS \"DownpaymentAmt\", a.ntf_amt AS \"NtfAmt\", a.tenor AS \"Tenor\", a.interest_rate AS \"InterestRate\", a.inst_amt AS \"InstAmt\" ",
+      "from": "FROM agrmnt a JOIN sales_person sp ON a.sales_person_id = sp.sales_person_id LEFT JOIN debtor d ON a.debtor_id = d.debtor_id ",
+      "where": "WHERE a.agrmnt_id = {0}"
+    },
+    "viewCreditApproval": {
+      "select": "SELECT a.agrmnt_id AS \"AgrmntId\", d.debtor_no AS \"DebtorNo\", d.full_name AS \"FullName\", d.id_no AS \"IdNo\", d.email AS \"Email\", d.phone_number AS \"PhoneNumber\", d.occupation AS \"Occupation\", d.address || ', ' || d.city AS \"Address\", a.agrmnt_no AS \"AgrmntNo\", a.agrmnt_dt AS \"AgrmntDt\", sp.sales_person_name AS \"SalesPersonName\", a.grace_period AS \"GracePeriod\", a.otr_amt AS \"OtrAmt\", a.downpayment_amt AS \"DownpaymentAmt\", a.ntf_amt AS \"NtfAmt\", a.tenor AS \"Tenor\", a.interest_rate AS \"InterestRate\", a.inst_amt AS \"InstAmt\" ",
+      "from": "FROM agrmnt a JOIN debtor d ON a.debtor_id = d.debtor_id JOIN sales_person sp ON a.sales_person_id = sp.sales_person_id ",
+      "where": "WHERE a.agrmnt_id = {0}"
     }
   }
 }

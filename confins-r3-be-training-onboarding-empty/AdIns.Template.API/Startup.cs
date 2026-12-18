@@ -8,9 +8,11 @@ using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
 using AdIns.Template.BusinessService;
+using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.Interface;
+using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
@@ -232,19 +234,36 @@ namespace AdIns.Template.API
             services.AddTransient<NewWorkflowService>();
             #endregion
 
-            services.AddTransient<ISequenceService, SequenceService>();
+            services.AddTransient<IIntegrationService, IntegrationService>();
+
+            #region IGenericService
+            services.AddTransient<IGenericService, GenericService>();
+            #endregion
+
+            #region Final Project Service
+            services.AddTransient<ISalesPersonTrObService, SalesPersonTrObService>();
+            services.AddTransient<IMasterSequenceTrObService, MasterSequenceTrObService>();
+            services.AddTransient<IAgrmntTrObService, AgrmntTrObService>();
+            services.AddTransient<IRefAssetMasterTrObService, RefAssetMasterTrObService>();
+            services.AddTransient<IBusinessDateTrObService, BusinessDateTrObService>();
+            services.AddTransient<IGeneralSettingTrObService, GeneralSettingTrObService>();
 
             services.AddTransient<IAgrmntTrService, AgrmntTrService>()
-                    .AddTransient<TransactionHandler>()
-                    .Decorate<IAgrmntTrService>();
+                .AddTransient<TransactionHandler>()
+                .Decorate<IAgrmntTrService>();
 
             services.AddTransient<IDebtorTrService, DebtorTrService>()
-                    .AddTransient<TransactionHandler>()
-                    .Decorate<IDebtorTrService>();
+                .AddTransient<TransactionHandler>()
+                .Decorate<IDebtorTrService>();
 
-            services.AddTransient<IIntegrationService, IntegrationService>();
-            services.AddTransient<IFinancialService, FinancialService>();
+            services.AddTransient<IPaymentTrService, PaymentTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IPaymentTrService>();
 
+            services.AddTransient<ICollectionTrService, CollectionTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<ICollectionTrService>();
+            #endregion
         }
     }
 }

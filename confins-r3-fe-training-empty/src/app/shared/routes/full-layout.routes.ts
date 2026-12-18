@@ -37,6 +37,7 @@ export const Full_ROUTES: Routes = [
     path: PathConstant.AGREEMENT,
     loadChildren: () => import('app/components/agreement/agreement.module').then(m => m.AgreementModule)
   },
+  
 
   // dynamic import remote module
 

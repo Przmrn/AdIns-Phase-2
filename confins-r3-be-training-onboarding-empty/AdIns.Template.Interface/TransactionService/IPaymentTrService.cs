@@ -1,5 +1,5 @@
 ﻿using AdIns.Template.DTO.Request.Payment;
-using AdIns.Template.DTO.Response.Generic;
+using AdIns.Template.DTO.Response.Payment;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +10,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IPaymentTrService
     {
-        Task<ResponseSuccessObj> InputPayment(ReqInputPaymentObj reqObj);
+        Task<ResInputPaymentObj> InputPayment(ReqInputPaymentObj req);
     }
 }

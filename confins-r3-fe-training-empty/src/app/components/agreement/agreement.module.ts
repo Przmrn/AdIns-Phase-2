@@ -1,29 +1,24 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UcTemplateModule } from '@adins/uctemplate';
-import { AgreementPagingComponent } from './agreement-paging/agreement-paging.component';
-import { AgreementAddComponent } from './agreement-add/agreement-add.component';
-import { AgreementViewComponent } from './agreement-view/agreement-view.component';
-import { AgreementDebtorComponent } from './agreement-debtor/agreement-debtor.component';
-import { AgreementAssetComponent } from './agreement-asset/agreement-asset.component';
-import { AgreementFinancialComponent } from './agreement-financial/agreement-financial.component';
-import { AgreementApprovalComponent } from './agreement-approval/agreement-approval.component';
+import { AgreementRoutingModule } from './agreement-routing.module';
+import { AgrmntPagingComponent } from './agrmnt-paging/agrmnt-paging.component';
+import { AgrmntAddFormComponent } from './agrmnt-add-form/agrmnt-add-form.component';
+import { AgrmntViewComponent } from './agrmnt-view/agrmnt-view.component';
+import { AgrmntEditComponent } from './agrmnt-edit/agrmnt-edit.component';
+import { AgrmntApprovalPagingComponent } from './agrmnt-approval-paging/agrmnt-approval-paging.component';
+import { AgrmntApprovalDetailComponent } from './agrmnt-approval-detail/agrmnt-approval-detail.component';
+import { AgrmntMgmtPagingComponent } from './agrmnt-mgmt-paging/agrmnt-mgmt-paging.component';
+import { PaymentInputComponent } from './payment-input/payment-input.component';
+import { ColPagingComponent } from './col-paging/col-paging.component';
+import { ColInputComponent } from './col-input/col-input.component';
 
 @NgModule({
-    declarations: [
-        AgreementPagingComponent,
-        AgreementAddComponent,
-        AgreementViewComponent,
-        AgreementDebtorComponent,
-        AgreementAssetComponent,
-        AgreementFinancialComponent,
-        AgreementApprovalComponent
-    ],
-    imports: [
-        CommonModule,
-        UcTemplateModule
-        // Add this feature's routing module here after creating it.
-    ]
+  declarations: [AgrmntPagingComponent, AgrmntAddFormComponent, AgrmntViewComponent, AgrmntEditComponent, AgrmntApprovalPagingComponent, AgrmntApprovalDetailComponent, AgrmntMgmtPagingComponent, PaymentInputComponent, ColPagingComponent, ColInputComponent],
+  imports: [
+    CommonModule,
+    AgreementRoutingModule,
+    UcTemplateModule
+  ]
 })
 export class AgreementModule { }
-

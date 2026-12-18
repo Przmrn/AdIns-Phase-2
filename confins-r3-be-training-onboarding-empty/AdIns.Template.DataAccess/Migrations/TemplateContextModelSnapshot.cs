@@ -25,25 +25,27 @@ namespace AdIns.Template.DataAccess.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Agreement", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Agrmnt", b =>
                 {
-                    b.Property<long>("AgreementId")
+                    b.Property<long>("AgrmntId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasColumnName("agreement_id");
+                        .HasColumnName("agrmnt_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("AgreementId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("AgrmntId"));
 
-                    b.Property<DateTime>("AgreementDt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("agreement_dt");
+                    b.Property<DateTime>("AgrmntDt")
+                        .HasColumnType("date")
+                        .HasColumnName("agrmnt_dt");
 
-                    b.Property<string>("AgreementNo")
+                    b.Property<string>("AgrmntNo")
+                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
-                        .HasColumnName("agreement_no");
+                        .HasColumnName("agrmnt_no");
 
                     b.Property<string>("ContractStat")
+                        .IsRequired()
                         .HasMaxLength(5)
                         .HasColumnType("character varying(5)")
                         .HasColumnName("contract_stat");
@@ -52,37 +54,56 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("debtor_id");
 
-                    b.Property<decimal?>("DownPaymentAmt")
-                        .HasColumnType("numeric")
-                        .HasColumnName("down_payment_amt");
+                    b.Property<decimal?>("DownpaymentAmt")
+                        .HasColumnType("numeric(17,2)")
+                        .HasColumnName("downpayment_amt");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
 
                     b.Property<int>("GracePeriod")
                         .HasColumnType("integer")
                         .HasColumnName("grace_period");
 
-                    b.Property<decimal?>("InstallmentAmt")
-                        .HasColumnType("numeric")
-                        .HasColumnName("installment_amt");
+                    b.Property<decimal?>("InstAmt")
+                        .HasColumnType("numeric(17,2)")
+                        .HasColumnName("inst_amt");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
 
                     b.Property<decimal?>("InterestRate")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(9,6)")
                         .HasColumnName("interest_rate");
 
                     b.Property<decimal?>("NtfAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("ntf_amt");
 
                     b.Property<decimal>("OsInterestAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("os_interest_amt");
 
                     b.Property<decimal>("OsPrincipalAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("os_principal_amt");
 
                     b.Property<decimal?>("OtrAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("otr_amt");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
                     b.Property<long>("SalesPersonId")
                         .HasColumnType("bigint")
@@ -92,7 +113,19 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("tenor");
 
-                    b.HasKey("AgreementId")
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("AgrmntId")
                         .HasName("pk_agrmnt");
 
                     b.HasIndex("DebtorId")
@@ -104,18 +137,18 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.ToTable("agrmnt");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.AgreementAsset", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.AgrmntAsset", b =>
                 {
-                    b.Property<long>("AgreementAssetId")
+                    b.Property<long>("AgrmntAssetId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasColumnName("agreement_asset_id");
+                        .HasColumnName("agrmnt_asset_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("AgreementAssetId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("AgrmntAssetId"));
 
-                    b.Property<long>("AgreementId")
+                    b.Property<long>("AgrmntId")
                         .HasColumnType("bigint")
-                        .HasColumnName("agreement_id");
+                        .HasColumnName("agrmnt_id");
 
                     b.Property<string>("AssetDetailInfo")
                         .IsRequired()
@@ -123,15 +156,46 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("asset_detail_info");
 
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
                     b.Property<long>("RefAssetMasterId")
                         .HasColumnType("bigint")
                         .HasColumnName("ref_asset_master_id");
 
-                    b.HasKey("AgreementAssetId")
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("AgrmntAssetId")
                         .HasName("pk_agrmnt_asset");
 
-                    b.HasIndex("AgreementId")
-                        .HasDatabaseName("ix_agrmnt_asset_agreement_id");
+                    b.HasIndex("AgrmntId")
+                        .HasDatabaseName("ix_agrmnt_asset_agrmnt_id");
 
                     b.HasIndex("RefAssetMasterId")
                         .HasDatabaseName("ix_agrmnt_asset_ref_asset_master_id");
@@ -139,7 +203,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.ToTable("agrmnt_asset");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.BussinessDt", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.BusinessDate", b =>
                 {
                     b.Property<long>("BusinessDtId")
                         .ValueGeneratedOnAdd()
@@ -149,8 +213,39 @@ namespace AdIns.Template.DataAccess.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("BusinessDtId"));
 
                     b.Property<DateTime>("BusinessDt")
-                        .HasColumnType("timestamp without time zone")
+                        .HasColumnType("date")
                         .HasColumnName("business_dt");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
 
                     b.HasKey("BusinessDtId")
                         .HasName("pk_business_dt");
@@ -181,22 +276,54 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("agrmnt_id");
 
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
                     b.Property<decimal?>("InstPaidAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("inst_paid_amt");
 
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
                     b.Property<decimal?>("LcAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("lc_amt");
 
                     b.Property<string>("Notes")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
                         .HasColumnName("notes");
 
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
                     b.Property<decimal?>("TotalPaidAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("total_paid_amt");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
 
                     b.HasKey("ActivityId")
                         .HasName("pk_col_activity");
@@ -217,66 +344,97 @@ namespace AdIns.Template.DataAccess.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("DebtorId"));
 
                     b.Property<string>("Address")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
                         .HasColumnName("address");
 
                     b.Property<DateTime>("BirthDt")
-                        .HasColumnType("timestamp without time zone")
+                        .HasColumnType("date")
                         .HasColumnName("birth_dt");
 
                     b.Property<string>("City")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("city");
 
                     b.Property<string>("DebtorNo")
+                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("debtor_no");
 
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("email");
 
                     b.Property<string>("FullName")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("full_name");
 
                     b.Property<string>("Gender")
-                        .HasColumnType("text")
+                        .IsRequired()
+                        .HasMaxLength(1)
+                        .HasColumnType("char(1)")
                         .HasColumnName("gender");
 
                     b.Property<string>("IdNo")
+                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("id_no");
 
                     b.Property<decimal>("Income")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("income");
 
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
                     b.Property<string>("Kecamatan")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("kecamatan");
 
                     b.Property<string>("Kelurahan")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("kelurahan");
 
                     b.Property<string>("Occupation")
+                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("occupation");
 
                     b.Property<string>("PhoneNumber")
+                        .IsRequired()
                         .HasMaxLength(15)
                         .HasColumnType("character varying(15)")
                         .HasColumnName("phone_number");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
                     b.Property<int>("Rt")
                         .HasColumnType("integer")
@@ -286,7 +444,20 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("rw");
 
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
                     b.Property<string>("ZipCode")
+                        .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)")
                         .HasColumnName("zip_code");
@@ -306,18 +477,49 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("GeneralSettingId"));
 
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
                     b.Property<string>("LcRate")
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)")
                         .HasColumnName("lc_rate");
 
-                    b.HasKey("GeneralSettingId")
-                        .HasName("pk_general_setting_rows");
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
-                    b.ToTable("general_setting_rows");
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("GeneralSettingId")
+                        .HasName("pk_general_settings");
+
+                    b.ToTable("general_settings");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.InstallmentSchedule", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.InstSchdl", b =>
                 {
                     b.Property<long>("InstSchdlId")
                         .ValueGeneratedOnAdd()
@@ -330,33 +532,64 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("agrmnt_id");
 
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
                     b.Property<decimal>("InstAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("inst_amt");
 
                     b.Property<DateTime>("InstDueDt")
-                        .HasColumnType("timestamp without time zone")
+                        .HasColumnType("date")
                         .HasColumnName("inst_due_dt");
 
                     b.Property<decimal>("InstPaidAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("inst_paid_amt");
 
                     b.Property<int>("InstSeqNo")
                         .HasColumnType("integer")
                         .HasColumnName("inst_seq_no");
 
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
                     b.Property<decimal>("InterestAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("interest_amt");
 
                     b.Property<decimal>("LcAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("lc_amt");
 
                     b.Property<decimal>("PrincipalAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("principal_amt");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
 
                     b.HasKey("InstSchdlId")
                         .HasName("pk_inst_schdl");
@@ -376,19 +609,51 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MasterSequenceId"));
 
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
                     b.Property<string>("MasterSeqCode")
+                        .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)")
                         .HasColumnName("master_seq_code");
 
-                    b.Property<int?>("SeqNo")
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<int>("SeqNo")
                         .HasColumnType("integer")
                         .HasColumnName("seq_no");
 
-                    b.HasKey("MasterSequenceId")
-                        .HasName("pk_master_sequence_rows");
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
 
-                    b.ToTable("master_sequence_rows");
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("MasterSequenceId")
+                        .HasName("pk_master_sequence");
+
+                    b.ToTable("master_sequence");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.PayHistD", b =>
@@ -401,12 +666,25 @@ namespace AdIns.Template.DataAccess.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("PayHistDId"));
 
                     b.Property<decimal>("Amt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("amt");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
 
                     b.Property<int>("InstSeqNo")
                         .HasColumnType("integer")
                         .HasColumnName("inst_seq_no");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
 
                     b.Property<long>("PayHistHId")
                         .HasColumnType("bigint")
@@ -417,6 +695,24 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("payment_allocation");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
 
                     b.HasKey("PayHistDId")
                         .HasName("pk_pay_hist_d");
@@ -440,16 +736,47 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("agrmnt_id");
 
-                    b.Property<DateTime>("PostDt")
+                    b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<DateTime>("PostDt")
+                        .HasColumnType("date")
                         .HasColumnName("post_dt");
 
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
                     b.Property<decimal>("TotalPaidAmt")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("total_paid_amt");
 
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
                     b.Property<DateTime>("ValueDt")
-                        .HasColumnType("timestamp without time zone")
+                        .HasColumnType("date")
                         .HasColumnName("value_dt");
 
                     b.HasKey("PayHistHId")
@@ -479,21 +806,52 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Property<string>("AssetName")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("varchar(100)")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("asset_name");
 
                     b.Property<decimal>("AssetPrice")
-                        .HasColumnType("numeric")
+                        .HasColumnType("numeric(17,2)")
                         .HasColumnName("asset_price");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
-                    b.HasKey("RefAssetMasterId")
-                        .HasName("pk_ref_asset_master_rows");
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
-                    b.ToTable("ref_asset_master_rows");
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("RefAssetMasterId")
+                        .HasName("pk_ref_asset_master");
+
+                    b.ToTable("ref_asset_master");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.SalesPerson", b =>
@@ -504,6 +862,25 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnName("sales_person_id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("SalesPersonId"));
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
                     b.Property<string>("SalesNik")
                         .IsRequired()
@@ -517,81 +894,93 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("sales_person_name");
 
-                    b.HasKey("SalesPersonId")
-                        .HasName("pk_sales_person_rows");
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
 
-                    b.ToTable("sales_person_rows");
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("SalesPersonId")
+                        .HasName("pk_sales_person");
+
+                    b.ToTable("sales_person");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Agreement", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Agrmnt", b =>
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.Debtor", "Debtor")
-                        .WithMany("Agreements")
+                        .WithMany("Agrmnts")
                         .HasForeignKey("DebtorId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("FK_Agreement_DEBTOR");
+                        .HasConstraintName("FK_AGRMNT_DEBTOR");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.SalesPerson", "SalesPerson")
-                        .WithMany("Agreements")
+                        .WithMany("Agrmnts")
                         .HasForeignKey("SalesPersonId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_Agreement_SALES_PERSON");
+                        .HasConstraintName("FK_AGRMNT_SALES_PERSON");
 
                     b.Navigation("Debtor");
 
                     b.Navigation("SalesPerson");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.AgreementAsset", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.AgrmntAsset", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Agreement", "Agreement")
-                        .WithMany("AgreementAssetItems")
-                        .HasForeignKey("AgreementId")
+                    b.HasOne("AdIns.Template.DataModel.Entities.Agrmnt", "Agrmnt")
+                        .WithMany("AgrmntAssets")
+                        .HasForeignKey("AgrmntId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_Agreement_ASSET_Agreement");
+                        .HasConstraintName("FK_AGRMNT_ASSET_AGRMNT");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefAssetMaster", "RefAssetMaster")
-                        .WithMany("AgreementAssetItems")
+                        .WithMany("AgrmntAssets")
                         .HasForeignKey("RefAssetMasterId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_Agreement_ASSET_REF_ASSET_MASTER");
+                        .HasConstraintName("FK_AGRMNT_ASSET_REF_ASSET_MASTER");
 
-                    b.Navigation("Agreement");
+                    b.Navigation("Agrmnt");
 
                     b.Navigation("RefAssetMaster");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.ColActivity", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Agreement", "Agreement")
-                        .WithMany("ColActivityItems")
+                    b.HasOne("AdIns.Template.DataModel.Entities.Agrmnt", "Agrmnt")
+                        .WithMany("ColActivities")
                         .HasForeignKey("AgrmntId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_COL_ACTIVITY_Agreement");
+                        .HasConstraintName("FK_COL_ACTIVITY_AGRMNT");
 
-                    b.Navigation("Agreement");
+                    b.Navigation("Agrmnt");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.InstallmentSchedule", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.InstSchdl", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Agreement", "Agreement")
-                        .WithMany("InstSchdlItems")
+                    b.HasOne("AdIns.Template.DataModel.Entities.Agrmnt", "Agrmnt")
+                        .WithMany("InstSchdls")
                         .HasForeignKey("AgrmntId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_INST_SCHDL_Agreement");
+                        .HasConstraintName("FK_INST_SCHDL_AGRMNT");
 
-                    b.Navigation("Agreement");
+                    b.Navigation("Agrmnt");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.PayHistD", b =>
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.PayHistH", "PayHistH")
-                        .WithMany("PayHistDItems")
+                        .WithMany("PayHistDs")
                         .HasForeignKey("PayHistHId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
@@ -602,45 +991,45 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.PayHistH", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Agreement", "Agreement")
-                        .WithMany("PayHistHItems")
+                    b.HasOne("AdIns.Template.DataModel.Entities.Agrmnt", "Agrmnt")
+                        .WithMany("PayHistHs")
                         .HasForeignKey("AgrmntId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_PAY_HIST_H_Agreement");
+                        .HasConstraintName("FK_PAY_HIST_H_AGRMNT");
 
-                    b.Navigation("Agreement");
+                    b.Navigation("Agrmnt");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Agreement", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Agrmnt", b =>
                 {
-                    b.Navigation("AgreementAssetItems");
+                    b.Navigation("AgrmntAssets");
 
-                    b.Navigation("ColActivityItems");
+                    b.Navigation("ColActivities");
 
-                    b.Navigation("InstSchdlItems");
+                    b.Navigation("InstSchdls");
 
-                    b.Navigation("PayHistHItems");
+                    b.Navigation("PayHistHs");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Debtor", b =>
                 {
-                    b.Navigation("Agreements");
+                    b.Navigation("Agrmnts");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.PayHistH", b =>
                 {
-                    b.Navigation("PayHistDItems");
+                    b.Navigation("PayHistDs");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefAssetMaster", b =>
                 {
-                    b.Navigation("AgreementAssetItems");
+                    b.Navigation("AgrmntAssets");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.SalesPerson", b =>
                 {
-                    b.Navigation("Agreements");
+                    b.Navigation("Agrmnts");
                 });
 #pragma warning restore 612, 618
         }

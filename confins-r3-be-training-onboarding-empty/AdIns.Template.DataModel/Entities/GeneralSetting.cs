@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AdIns.DataModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -8,12 +9,15 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DataModel.Entities
 {
-    public class GeneralSetting
+    [Table("GENERAL_SETTINGS")]
+    public class GeneralSetting : BaseEntity
     {
         [Key]
+        [Column("GENERAL_SETTING_ID")]
         public long GeneralSettingId { get; set; }
 
         [StringLength(10)]
-        public string? LcRate { get; set; }
+        [Column("LC_RATE")]
+        public string LcRate { get; set; }
     }
 }

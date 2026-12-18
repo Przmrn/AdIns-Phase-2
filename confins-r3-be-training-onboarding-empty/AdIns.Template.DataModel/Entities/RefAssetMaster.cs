@@ -1,29 +1,36 @@
-﻿using System;
+﻿using AdIns.DataModel;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AdIns.Template.DataModel.Entities
 {
-    public class RefAssetMaster
+    [Table("REF_ASSET_MASTER")]
+    public class RefAssetMaster : BaseEntity
     {
         [Key]
+        [Column("REF_ASSET_MASTER_ID")]
         public long RefAssetMasterId { get; set; }
 
         [Required]
         [StringLength(100)]
-        [Column("asset_name", TypeName = "varchar(100)")]
-        public string AssetName { get; set; } = null!;
+        [Column("ASSET_NAME")]
+        public string AssetName { get; set; }
 
         [Required]
         [StringLength(50)]
-        public string AssetCategory { get; set; } = null!;
+        [Column("ASSET_CATEGORY")]
+        public string AssetCategory { get; set; }
+
+        [Required]
+        [Column("ASSET_PRICE", TypeName = "numeric(17,2)")]
         public decimal AssetPrice { get; set; }
+
+        [Required]
+        [Column("IS_ACTIVE")]
         public bool IsActive { get; set; }
 
-        public virtual ICollection<AgreementAsset> AgreementAssetItems { get; set; } = new List<AgreementAsset>();
+        [InverseProperty("RefAssetMaster")]
+        public virtual ICollection<AgrmntAsset> AgrmntAssets { get; set; } = new List<AgrmntAsset>();
     }
 }

@@ -1,17 +1,13 @@
 import { RouteInfo } from './sidebar.metadata';
 import { CommonConstant } from '../constant/CommonConstant';
 import { NavigationConstant } from '../NavigationConstant';
-import { PathConstant } from '../PathConstant';
 
 //Sidebar menu Routes and data
 export const ROUTES: RouteInfo[] = [
-
-  { Path: "Customer/NewCustomer", Title: 'New Customer Test', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
-  { Path: NavigationConstant.LR_VEHICLE_PAGING, Title: 'Vehicle Paging', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
-  { Path: NavigationConstant.LR_VEHICLE_TRANSACTION, Title: 'Vehicle Transaction', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
-  { Path: NavigationConstant.LR_VEHICLE_ACCESSORIES, Title: 'Vehicle Accessories', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
-  { Path: NavigationConstant.LR_CUSTOMER_PAGING, Title: 'Customer Paging', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
-  { Path: NavigationConstant.LR_SEPATU_PAGING, Title: 'Sepatu Paging', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
+  { Path: NavigationConstant.LR_AGRMNT_PAGING, Title: 'Agreement', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
+    { Path: NavigationConstant.LR_AGRMNT_APPROVAL_PAGING, Title: 'Agreement Approval', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
+    { Path: NavigationConstant.LR_AGRMNT_MGMT_PAGING, Title: 'Agreement Management', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
+    { Path: NavigationConstant.LR_COL_PAGING, Title: 'Collection Management', Icon: 'ft-user', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
   // { Path: NavigationConstant.DASHBOARD, Title: 'Menu', Icon: 'ft-home', Class: '', Badge: '', BadgeClass: '', IsExternalLink: false, Submenu: [], Params: [] },
   // {
   //   Path: '', Title: 'Organization', Icon: 'ft-bar-chart-2', Class: 'has-sub', Badge: '', BadgeClass: '', IsExternalLink: false,

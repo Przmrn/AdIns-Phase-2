@@ -1,5 +1,5 @@
 ﻿using AdIns.Template.DTO.Request.Debtor;
-using AdIns.Template.DTO.Response.Agreement;
+using AdIns.Template.DTO.Response.Debtor;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +10,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IDebtorTrService
     {
-        Task<ResAddDebtorToAgrmntObj> AddDebtorToAgrmnt(ReqAddDebtorToAgrmntObj reqObj);
+        Task<ResAddDebtorToAgrmntObj> AddDebtorToAgrmnt(ReqAddDebtorToAgrmntObj req);
     }
 }

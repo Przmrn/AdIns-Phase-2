@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AdIns.DataModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -8,19 +9,24 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DataModel.Entities
 {
-    public class SalesPerson
+    [Table("SALES_PERSON")]
+    public class SalesPerson : BaseEntity
     {
         [Key]
+        [Column("SALES_PERSON_ID")]
         public long SalesPersonId { get; set; }
 
         [Required]
         [StringLength(100)]
-        public string SalesPersonName { get; set; } = null!;
+        [Column("SALES_PERSON_NAME")]
+        public string SalesPersonName { get; set; }
 
         [Required]
         [StringLength(10)]
-        public string SalesNik { get; set; } = null!;
+        [Column("SALES_NIK")]
+        public string SalesNik { get; set; }
 
-        public virtual ICollection<Agreement> Agreements { get; set; } = new List<Agreement>();
+        [InverseProperty("SalesPerson")]
+        public virtual ICollection<Agrmnt> Agrmnts { get; set; } = new List<Agrmnt>();
     }
 }

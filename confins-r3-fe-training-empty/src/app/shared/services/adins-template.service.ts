@@ -31,8 +31,8 @@ export class AdinsTemplateService extends UcTemplateService {
       { environment: 'LMSR3WEB', url: envi.lmsR3Web },
       { environment: 'LOS', url: envi.losUrl },
       { environment: 'CashBankUrl', url: envi.CashBankUrl },
-      { environment: 'TAX', url: envi.TaxUrl},
       { environment: 'LocalHostBE', url: envi.LocalHostBE },
+      { environment: 'TAX', url: envi.TaxUrl},
     ];
     this.environment  = environment;
     this.envConfig    = envi;

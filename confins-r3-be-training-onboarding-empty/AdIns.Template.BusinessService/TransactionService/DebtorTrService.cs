@@ -6,12 +6,11 @@ using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Debtor;
-using AdIns.Template.DTO.Response.Agreement;
-using AdIns.Template.Interface;
+using AdIns.Template.DTO.Response.Debtor;
+using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,90 +21,84 @@ namespace AdIns.Template.BusinessService.TransactionService
 {
     public class DebtorTrService : BaseService, IDebtorTrService
     {
-        private readonly TemplateContext context;
+        #region CONSTRUCTOR
         private readonly IRepository repository;
-        private readonly ISequenceService iSequenceService;
+        private readonly IAgrmntTrObService iAgrmntTrObService;
+        private readonly IMasterSequenceTrObService iMasterSequenceTrObService;
 
         public DebtorTrService(
             TemplateContext context,
             IHttpContextAccessor httpContextAccessor,
             Func<BaseDbContext, IRepository> repository,
-            ISequenceService iSequenceService) : base(httpContextAccessor)
+            IAgrmntTrObService iAgrmntTrObService,
+            IMasterSequenceTrObService iMasterSequenceTrObService) : base(httpContextAccessor)
         {
-            this.context = context;
             this.repository = repository(context);
-            this.iSequenceService = iSequenceService;
+            this.iAgrmntTrObService = iAgrmntTrObService;
+            this.iMasterSequenceTrObService = iMasterSequenceTrObService;
         }
+        #endregion
 
+        #region ADD
         [Decorate(typeof(TransactionHandler))]
-        public virtual async Task<ResAddDebtorToAgrmntObj> AddDebtorToAgrmnt(ReqAddDebtorToAgrmntObj request)
+        public virtual async Task<ResAddDebtorToAgrmntObj> AddDebtorToAgrmnt(ReqAddDebtorToAgrmntObj req)
         {
-            if (!request.AgreementId.HasValue ||
-                !request.BirthDt.HasValue ||
-                !request.Rt.HasValue ||
-                !request.Rw.HasValue ||
-                !request.Income.HasValue)
+            Agrmnt agrmnt = await iAgrmntTrObService.GetAgrmntForUpdate(req.AgrmntId.Value);
+            if (agrmnt == null)
             {
-                throw new ArgumentException(
-                    "AgreementId, BirthDt, Rt, Rw, and Income are required.");
+                string[] arr = { "Agreement" };
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, arr);
             }
 
-            Agreement agreement = await context.AgreementRows
-                .FirstOrDefaultAsync(
-                    x => x.AgreementId == request.AgreementId.Value);
-
-            if (agreement == null)
+            if (agrmnt.ContractStat != CommonConstant.CONTRACT_STAT_NEW)
             {
-                throw new AdInsCustomException(
-                    ExceptionConstant.DATA_NOT_FOUND,
-                    new string[] { "Agreement" });
+                string[] arr = { agrmnt.AgrmntNo };
+                throw new AdInsCustomException(ExceptionConstant.AGRMNT_NOT_NEW, arr);
             }
 
-            if (agreement.ContractStat != CommonConstant.CONTRACT_STAT_NEW)
-            {
-                throw new AdInsCustomException(
-                    ExceptionConstant.AGREEMENT_NOT_NEW,
-                    new string[] { agreement.ContractStat });
-            }
+            string debtorNo = await GenerateDebtorNo();
 
-            string debtorNo = await iSequenceService.GenerateNo(
-                CommonConstant.SEQUENCE_DEBTOR_NO,
-                CommonConstant.PREFIX_DEBTOR_NO,
-                null);
-
-            Debtor debtor = new Debtor()
+            Debtor debtor = new Debtor
             {
                 DebtorNo = debtorNo,
-                FullName = request.FullName,
-                IdNo = request.IdNo,
-                BirthDt = request.BirthDt.Value,
-                Gender = request.Gender,
-                Email = request.Email,
-                PhoneNumber = request.PhoneNumber,
-                Address = request.Address,
-                Rt = request.Rt.Value,
-                Rw = request.Rw.Value,
-                Kelurahan = request.Kelurahan,
-                Kecamatan = request.Kecamatan,
-                City = request.City,
-                ZipCode = request.ZipCode,
-                Occupation = request.Occupation,
-                Income = request.Income.Value
+                FullName = req.FullName,
+                IdNo = req.IdNo,
+                BirthDt = req.BirthDt.Value.Date,
+                Gender = req.Gender,
+                Email = req.Email,
+                PhoneNumber = req.PhoneNumber,
+                Address = req.Address,
+                Rt = req.Rt.Value,
+                Rw = req.Rw.Value,
+                Kelurahan = req.Kelurahan,
+                Kecamatan = req.Kecamatan,
+                City = req.City,
+                ZipCode = req.ZipCode,
+                Occupation = req.Occupation,
+                Income = req.Income.Value
             };
 
-            await repository.AddAsync(debtor);
-
-            agreement.Debtor = debtor;
-
+            repository.Add(debtor);
+            agrmnt.Debtor = debtor;
             await repository.SaveChangesAsync();
 
-            ResAddDebtorToAgrmntObj response = new ResAddDebtorToAgrmntObj()
+            return new ResAddDebtorToAgrmntObj
             {
-                AgreementId = agreement.AgreementId,
+                AgrmntId = agrmnt.AgrmntId,
                 DebtorId = debtor.DebtorId,
                 DebtorNo = debtor.DebtorNo
             };
-            return response;
         }
+        #endregion
+
+        #region PRIVATE
+        private async Task<string> GenerateDebtorNo()
+        {
+            MasterSequence masterSequence = await iMasterSequenceTrObService.GetMasterSequenceForUpdate(CommonConstant.MASTER_SEQ_CODE_DEBTOR_NO);
+            masterSequence.SeqNo += 1;
+
+            return CommonConstant.DEBTOR_NO_PREFIX + masterSequence.SeqNo.ToString(CommonConstant.DEBTOR_NO_SEQ_FORMAT);
+        }
+        #endregion
     }
 }

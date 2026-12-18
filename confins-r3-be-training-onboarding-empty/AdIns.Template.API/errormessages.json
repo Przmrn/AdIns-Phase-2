@@ -3,6 +3,54 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "AGRMNT_NOT_NEW": {
+      "ErrorCode": "510",
+      "ErrorMessage": "Agreement {0} sudah tidak berstatus NEW"
+    },
+    "DP_AMT_INVALID": {
+      "ErrorCode": "511",
+      "ErrorMessage": "Uang muka harus kurang dari harga barang (Rp{0})"
+    },
+    "DP_AMT_BELOW_MIN": {
+      "ErrorCode": "512",
+      "ErrorMessage": "Uang muka minimal {0}% dari harga barang (Rp{1})"
+    },
+    "DP_AMT_ABOVE_MAX": {
+      "ErrorCode": "513",
+      "ErrorMessage": "Uang muka maksimal {0}% dari harga barang (Rp{1})"
+    },
+    "RULE_NOT_SET": {
+      "ErrorCode": "514",
+      "ErrorMessage": "RULE NOT SET"
+    },
+    "AGRMNT_NOT_PAP": {
+      "ErrorCode": "515",
+      "ErrorMessage": "Agreement {0} tidak berstatus PAP"
+    },
+    "APPROVAL_STATUS_INVALID": {
+      "ErrorCode": "516",
+      "ErrorMessage": "Status approval {0} tidak valid, harus Acc atau Reject"
+    },
+    "AGRMNT_NOT_LIVE": {
+      "ErrorCode": "517",
+      "ErrorMessage": "Agreement {0} tidak berstatus LIVE"
+    },
+    "PAYMENT_AMT_INVALID": {
+      "ErrorCode": "518",
+      "ErrorMessage": "Payment Amount harus sama dengan angsuran ke-{0} (Rp{1})"
+    },
+    "AGRMNT_NOT_OVERDUE": {
+      "ErrorCode": "519",
+      "ErrorMessage": "Agreement {0} tidak sedang menunggak"
+    },
+    "ACTIVITY_RESULT_INVALID": {
+      "ErrorCode": "520",
+      "ErrorMessage": "Activity Result {0} tidak valid, harus Success atau Failed"
+    },
+    "PAID_AMT_INVALID": {
+      "ErrorCode": "521",
+      "ErrorMessage": "Paid Amount harus sama dengan total tagihan (Rp{0})"
     }
   }
 }

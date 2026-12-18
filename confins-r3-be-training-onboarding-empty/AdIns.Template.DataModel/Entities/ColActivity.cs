@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AdIns.DataModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -8,24 +9,42 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DataModel.Entities
 {
-    [Table("col_activity")]
-    public class ColActivity
+    [Table("COL_ACTIVITY")]
+    public class ColActivity : BaseEntity
     {
         [Key]
+        [Column("ACTIVITY_ID")]
         public long ActivityId { get; set; }
+
+        [Required]
+        [Column("AGRMNT_ID")]
         public long AgrmntId { get; set; }
+
+        [Required]
+        [Column("ACTIVITY_DT")]
         public DateTime ActivityDt { get; set; }
+
         [Required]
         [StringLength(15)]
-        public string ActivityResult { get; set; } = null!;
+        [Column("ACTIVITY_RESULT")]
+        public string ActivityResult { get; set; }
 
+        [Required]
         [StringLength(200)]
-        public string? Notes { get; set; }
+        [Column("NOTES")]
+        public string Notes { get; set; }
+
+        [Column("LC_AMT", TypeName = "numeric(17,2)")]
         public decimal? LcAmt { get; set; }
+
+        [Column("TOTAL_PAID_AMT", TypeName = "numeric(17,2)")]
         public decimal? TotalPaidAmt { get; set; }
+
+        [Column("INST_PAID_AMT", TypeName = "numeric(17,2)")]
         public decimal? InstPaidAmt { get; set; }
 
         [ForeignKey(nameof(AgrmntId))]
-        public virtual Agreement Agreement { get; set; } = null!;
+        [InverseProperty("ColActivities")]
+        public virtual Agrmnt Agrmnt { get; set; }
     }
 }

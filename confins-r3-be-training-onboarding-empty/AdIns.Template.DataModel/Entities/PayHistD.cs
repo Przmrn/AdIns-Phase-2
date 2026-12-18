@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AdIns.DataModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -8,19 +9,32 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DataModel.Entities
 {
-    [Table("pay_hist_d")]
-    public class PayHistD
+    [Table("PAY_HIST_D")]
+    public class PayHistD : BaseEntity
     {
         [Key]
+        [Column("PAY_HIST_D_ID")]
         public long PayHistDId { get; set; }
+
+        [Required]
+        [Column("PAY_HIST_H_ID")]
         public long PayHistHId { get; set; }
+
+        [Required]
+        [Column("INST_SEQ_NO")]
         public int InstSeqNo { get; set; }
+
         [Required]
         [StringLength(20)]
-        public string PaymentAllocation { get; set; } = null!;
+        [Column("PAYMENT_ALLOCATION")]
+        public string PaymentAllocation { get; set; }
+
+        [Required]
+        [Column("AMT", TypeName = "numeric(17,2)")]
         public decimal Amt { get; set; }
 
         [ForeignKey(nameof(PayHistHId))]
-        public virtual PayHistH PayHistH { get; set; } = null!;
+        [InverseProperty("PayHistDs")]
+        public virtual PayHistH PayHistH { get; set; }
     }
 }

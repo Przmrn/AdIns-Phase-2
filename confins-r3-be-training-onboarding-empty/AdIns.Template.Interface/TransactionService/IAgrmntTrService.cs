@@ -1,6 +1,5 @@
-﻿using AdIns.Template.DTO.Request.Agreement;
-using AdIns.Template.DTO.Response.Agreement;
-using AdIns.Template.DTO.Response.Generic;
+﻿using AdIns.Template.DTO.Request.Agrmnt;
+using AdIns.Template.DTO.Response.Agrmnt;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,10 +10,13 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IAgrmntTrService
     {
-        Task<ResAgreementObj> AddAgrmnt(ReqAddAgrmntObj reqObj);
-        Task<ResponseSuccessObj> AddAgrmntAsset(ReqAddAgrmntAssetObj reqObj);
-        //Task<ResSimulasiAngsuranObj> SimulasiAngsuran(ReqSimulasiAngsuranObj reqObj);
-        Task<ResponseSuccessObj> CompleteAgrmnt(ReqCompleteAgrmntObj reqObj);
-        Task<ResponseSuccessObj> CreditApproval(ReqCreditApproval reqObj);
+        Task<ResAddAgrmntObj> AddAgrmnt(ReqAddAgrmntObj req);
+        Task<ResAddAgrmntAssetObj> AddAgrmntAsset(ReqAddAgrmntAssetObj req);
+        Task<ResSimulasiAngsuranObj> SimulasiAngsuran(ReqSimulasiAngsuranObj req);
+        Task<ResGetAgrmntHistoryObj> GetAgrmntHistory(ReqGetAgrmntHistoryObj req);
+        Task<ResCompleteAgrmntObj> CompleteAgrmnt(ReqCompleteAgrmntObj req);
+        Task<ResCreditApprovalObj> CreditApproval(ReqCreditApprovalObj req);
+        Task<ResGetInstSchdlPreviewObj> GetInstSchdlPreview(ReqGetInstSchdlPreviewObj req);
+        Task<ResGetAgrmntPaymentInfoObj> GetAgrmntPaymentInfo(ReqGetAgrmntPaymentInfoObj req);
     }
 }

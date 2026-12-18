@@ -1,13 +1,17 @@
 export class PathConstant {
+    public static AGREEMENT = "Agreement";
+    public static AGRMNT_PAGING = "Agrmnt-paging";
+    public static AGRMNT_ADD_FORM = "Agrmnt-add-form";
+    public static AGRMNT_VIEW = "Agrmnt-view";
+    public static AGRMNT_EDIT = "Agrmnt-edit";
+    public static AGRMNT_APPROVAL_PAGING = "Agrmnt-approval-paging";
+    public static AGRMNT_APPROVAL_DETAIL = "Agrmnt-approval-detail";
+    public static AGRMNT_MGMT_PAGING = "AgrmntMgmt-paging";
+    public static PAYMENT_INPUT = "Payment-input";
+    public static COL_PAGING = "Col-paging";
+    public static COL_INPUT = "Col-input";
+
     // Notes: data yang di CombinePath itu arti ny ada lebih dari 1 Const dan ada /
-    public static AGREEMENT = "agreement";
-    public static AGREEMENT_PAGING = "agreement-paging";
-    public static AGREEMENT_VIEW = "agreement-view";
-    public static AGREEMENT_ADD = "agreement-add";
-    public static AGREEMENT_APPROVAL = "agreement-approval";
-    public static AGREEMENT_ASSET = "agreement-asset";
-    public static AGREEMENT_DEBTOR = "agreement-debtor";
-    public static AGREEMENT_FINANCIAL = "agreement-financial";
 
     // layout-routes
     //#region layout-routes

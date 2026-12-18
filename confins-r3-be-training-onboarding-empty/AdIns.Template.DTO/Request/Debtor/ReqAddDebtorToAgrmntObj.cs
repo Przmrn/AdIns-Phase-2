@@ -11,7 +11,7 @@ namespace AdIns.Template.DTO.Request.Debtor
     public class ReqAddDebtorToAgrmntObj : BaseRequestObj
     {
         [Required]
-        public long? AgreementId { get; set; }
+        public long? AgrmntId { get; set; }
 
         [Required]
         [StringLength(100)]
@@ -19,19 +19,18 @@ namespace AdIns.Template.DTO.Request.Debtor
 
         [Required]
         [StringLength(20)]
-        [RegularExpression(@"^[0-9]+$", ErrorMessage = "IdNo must be numeric.")]
         public string IdNo { get; set; }
 
         [Required]
         public DateTime? BirthDt { get; set; }
 
         [Required]
-        [RegularExpression("^(Male|Female)$", ErrorMessage = "Gender must be Male or Female.")]
+        [StringLength(1)]
         public string Gender { get; set; }
 
         [Required]
-        [StringLength(100)]
         [EmailAddress]
+        [StringLength(100)]
         public string Email { get; set; }
 
         [Required]

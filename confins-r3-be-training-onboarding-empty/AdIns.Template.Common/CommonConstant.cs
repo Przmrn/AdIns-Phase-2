@@ -8,50 +8,46 @@ namespace AdIns.Template.Common
 {
     public static class CommonConstant
     {
-        public const bool DEFAULT_ACTIVE_NEW_USER = true;
-        public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
-        public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
-        public const bool DEFAULT_HOLIDAY_SCHM = true;
-
-        #region MASTER SEQUENCE
-        public const string SEQUENCE_AGRMNT_NO = "AGRMNT_NO";
-        public const string SEQUENCE_AGRMNT_NO_LEGACY = "AGR";
-        public const string SEQUENCE_DEBTOR_NO = "DEBTOR_NO";
-        public const string SEQUENCE_DEBTOR_NO_LEGACY = "DEBT";
-        public const string PREFIX_AGRMNT_NO = "AGR";
-        public const string PREFIX_DEBTOR_NO = "CUST";
-        #endregion
-
-        #region CONTRACT STATUS
         public const string CONTRACT_STAT_NEW = "NEW";
         public const string CONTRACT_STAT_PAP = "PAP";
         public const string CONTRACT_STAT_LIVE = "LIVE";
         public const string CONTRACT_STAT_REJ = "REJ";
         public const string CONTRACT_STAT_RRD = "RRD";
-        #endregion
-
-        #region APPROVAL
+        public const string PAYMENT_ALLOCATION_INST_AMT = "INST_AMT";
+        public const string PAYMENT_ALLOCATION_LC = "LC";
+        public const string ACTIVITY_RESULT_SUCCESS = "Success";
+        public const string ACTIVITY_RESULT_FAILED = "Failed";
         public const string APPROVAL_STATUS_ACC = "Acc";
         public const string APPROVAL_STATUS_REJECT = "Reject";
-        public const string PROCESS_KEY_AGRMNT_ORIGINATION = "AgrmntOrigination_Ammar";
-        public const string WORKFLOW_OFFICE_CODE = "HO";
-        public const string WORKFLOW_ROLE_CODE = "SUPUSR";
-        public const string TESTING_EMAIL_DEBTOR_KEY = "AppCommonSettings:TestingEmailDebtor";
-        #endregion
+        public const string MASTER_SEQ_CODE_AGRMNT_NO = "AGRMNT_NO";
+        public const string AGRMNT_NO_PREFIX = "AGR";
+        public const string AGRMNT_NO_DATE_FORMAT = "yyyyMMdd";
+        public const string AGRMNT_NO_SEQ_FORMAT = "D5";
+        public const string MASTER_SEQ_CODE_DEBTOR_NO = "DEBTOR_NO";
+        public const string DEBTOR_NO_PREFIX = "CUST";
+        public const string DEBTOR_NO_SEQ_FORMAT = "D5";
 
-        #region RULE ENGINE
         public const string RULE_SET_DP = "DP_RULE_AMMAR";
-        public const string RULE_OBJ_AGRMNT = "Agrmnt";
-        public const string RULE_OBJ_RESULT_DP = "ResultDp";
-        public const string DP_BEHAVIOUR_MIN = "MIN";
-        public const string DP_BEHAVIOUR_MAX = "MAX";
-        #endregion
+        public const string RULE_DATA_OBJ_AGRMNT = "Agrmnt";
+        public const string RULE_DATA_OBJ_RESULT_DP = "ResultDp";
+        public const string RULE_BEHAVIOUR_MIN = "MIN";
+        public const string RULE_BEHAVIOUR_MAX = "MAX";
 
-        #region INTEGRATION
-        public const string INTEGRATION_MAPPING_CODE_SEND_SLIK = "SLIK_OJK_SUBMISSION_AMMAR";
-        public const string SEND_SLIK_EXCHANGE_NAME = "Queue:Queues:SendSlikData:ExchangeName";
-        public const string SEND_SLIK_ROUTE_KEY = "Queue:Queues:SendSlikData:RouteKey";
+        public const string WF_PROCESS_KEY_AGRMNT_ORIGINATION = "AgrmntOrigination_Ammar";
+        public const string WF_OFFICE_CODE = "HO";
+        public const string WF_ROLE_CODE = "SUPUSR";
+        public const string WF_PARAM_EMAIL_DEBTOR = "EmailDebtor";
+        public const string WF_PARAM_AGREEMENT_NO = "AgreementNo";
+        public const string WF_PARAM_STATUS = "Status";
+
+        public const string INTEGRATION_MAPPING_CODE_SLIK_OJK = "MAP_SLIK_AMMAR";
         public const string SYSTEM_FROM = "AIT";
-        #endregion
+        public const string SEND_SLIK_DATA_EXCHANGE_NAME = "ConnectionStrings:Queues:SendSlikData_Ammar:ExchangeName";
+        public const string SEND_SLIK_DATA_ROUTE_KEY = "ConnectionStrings:Queues:SendSlikData_Ammar:RouteKey";
+
+        public const bool DEFAULT_ACTIVE_NEW_USER = true;
+        public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
+        public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
+        public const bool DEFAULT_HOLIDAY_SCHM = true;
     }
 }

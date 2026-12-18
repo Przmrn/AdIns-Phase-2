@@ -2,13 +2,11 @@ import { environment } from "environments/environment";
 import { PathConstant } from "./PathConstant";
 
 export class NavigationConstant {
-    //#region Agreement
-    public static LR_AGREEMENT_PAGING = "/" + PathConstant.AGREEMENT + "/" + PathConstant.AGREEMENT_PAGING;
-    public static LR_AGREEMENT_ADD = "/" + PathConstant.AGREEMENT + "/" + PathConstant.AGREEMENT_ADD;
-    public static LR_AGREEMENT_VIEW = "/" + PathConstant.AGREEMENT + "/" + PathConstant.AGREEMENT_VIEW;
-    public static LR_AGREEMENT_APPROVAL ="/" + PathConstant.AGREEMENT + "/" + PathConstant.AGREEMENT_APPROVAL;
-    //#endregion
-    
+    public static LR_AGRMNT_PAGING = PathConstant.AGREEMENT + "/" + PathConstant.AGRMNT_PAGING;
+    public static LR_AGRMNT_APPROVAL_PAGING = PathConstant.AGREEMENT + "/" + PathConstant.AGRMNT_APPROVAL_PAGING;
+    public static LR_AGRMNT_MGMT_PAGING = PathConstant.AGREEMENT + "/" + PathConstant.AGRMNT_MGMT_PAGING;
+    public static LR_COL_PAGING = PathConstant.AGREEMENT + "/" + PathConstant.COL_PAGING;
+
     public static DASHEMPTY = "/" + PathConstant.LR_DASHBOARD + "/" + PathConstant.DASHEMPTY; //'/Dashboard/Dash-Empty'
     public static DASHBOARD = "/" + PathConstant.LR_DASHBOARD + "/" + PathConstant.DASHBOARD; //'/Dashboard/Dash-Board'
     public static BACK_TO_PAGING = '..' + "/" + PathConstant.PAGING; //'../Paging'
