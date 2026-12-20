@@ -9,7 +9,7 @@ export class ColInputComponent implements OnInit {
   pageName: string = "";
 
   constructor() {
-    this.pageName = "Col_input-ammar"
+    this.pageName = "Coll-activity-detail-ammar"
   }
 
   ngOnInit(): void {

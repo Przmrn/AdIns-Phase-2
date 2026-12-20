@@ -9,7 +9,7 @@ export class ColPagingComponent implements OnInit {
   pageName: string = "";
 
   constructor() {
-    this.pageName = "Col-paging-ammar"
+    this.pageName = "Coll-paging-ammar"
   }
 
   ngOnInit(): void {

@@ -9,7 +9,7 @@ export class AgrmntApprovalPagingComponent implements OnInit {
   pageName: string = "";
 
   constructor() {
-    this.pageName = "Agrmnt-approval-paging-ammar"
+    this.pageName = "Agrmnt-approval-ammar"
   }
 
   ngOnInit(): void {

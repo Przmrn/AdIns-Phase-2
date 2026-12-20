@@ -9,7 +9,7 @@ export class PaymentInputComponent implements OnInit {
   pageName: string = "";
 
   constructor() {
-    this.pageName = "Payment_input-ammar"
+    this.pageName = "Payments-detail-ammar"
   }
 
   ngOnInit(): void {

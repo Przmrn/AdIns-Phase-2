@@ -5,7 +5,6 @@ import { AgreementRoutingModule } from './agreement-routing.module';
 import { AgrmntPagingComponent } from './agrmnt-paging/agrmnt-paging.component';
 import { AgrmntAddFormComponent } from './agrmnt-add-form/agrmnt-add-form.component';
 import { AgrmntViewComponent } from './agrmnt-view/agrmnt-view.component';
-import { AgrmntEditComponent } from './agrmnt-edit/agrmnt-edit.component';
 import { AgrmntApprovalPagingComponent } from './agrmnt-approval-paging/agrmnt-approval-paging.component';
 import { AgrmntApprovalDetailComponent } from './agrmnt-approval-detail/agrmnt-approval-detail.component';
 import { AgrmntMgmtPagingComponent } from './agrmnt-mgmt-paging/agrmnt-mgmt-paging.component';
@@ -14,7 +13,17 @@ import { ColPagingComponent } from './col-paging/col-paging.component';
 import { ColInputComponent } from './col-input/col-input.component';
 
 @NgModule({
-  declarations: [AgrmntPagingComponent, AgrmntAddFormComponent, AgrmntViewComponent, AgrmntEditComponent, AgrmntApprovalPagingComponent, AgrmntApprovalDetailComponent, AgrmntMgmtPagingComponent, PaymentInputComponent, ColPagingComponent, ColInputComponent],
+  declarations: [
+    AgrmntPagingComponent, 
+    AgrmntAddFormComponent, 
+    AgrmntViewComponent, 
+    AgrmntApprovalPagingComponent, 
+    AgrmntApprovalDetailComponent, 
+    AgrmntMgmtPagingComponent, 
+    PaymentInputComponent, 
+    ColPagingComponent, 
+    ColInputComponent],
+    
   imports: [
     CommonModule,
     AgreementRoutingModule,

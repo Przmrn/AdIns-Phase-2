@@ -32,6 +32,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 {
     public class AgrmntTrService : BaseService, IAgrmntTrService
     {
+        #region CONSTRUCTOR
         private readonly IRepository repository;
         private readonly ISalesPersonTrObService iSalesPersonTrObService;
         private readonly IMasterSequenceTrObService iMasterSequenceTrObService;
@@ -59,6 +60,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iIntegrationService = iIntegrationService;
             this.newWorkflowService = newWorkflowService;
         }
+        #endregion
 
         #region ADD AGRMNT
         [Decorate(typeof(TransactionHandler))]

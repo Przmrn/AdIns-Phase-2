@@ -1,9 +1,46 @@
+import { TemplateNavigationGuard } from './template-navigation.guard';
 import { Routes } from '@angular/router';
 import { PathConstant } from '../PathConstant';
 import { UcTemplateComponent } from '@adins/uctemplate';
 
 //Route for content layout with sidebar, navbar and footer.
 export const Full_ROUTES: Routes = [
+  // Compatibility routes for links stored in the Payment and Collection templates.
+  {
+    path: 'Payment/Payment-Detail',
+    component: UcTemplateComponent,
+    canActivate: [TemplateNavigationGuard],
+    data: { destination: '/Agreement/Payment-input' },
+    pathMatch: 'full'
+  },
+  {
+    path: 'Collection/Collection-Input',
+    component: UcTemplateComponent,
+    canActivate: [TemplateNavigationGuard],
+    data: { destination: '/Agreement/Col-input' },
+    pathMatch: 'full'
+  },
+  {
+    path: 'Collection/Collection-Detail',
+    component: UcTemplateComponent,
+    canActivate: [TemplateNavigationGuard],
+    data: { destination: '/Agreement/Col-input' },
+    pathMatch: 'full'
+  },
+  {
+    path: 'Collection/Collection-Paging',
+    component: UcTemplateComponent,
+    canActivate: [TemplateNavigationGuard],
+    data: { destination: '/Agreement/Col-paging' },
+    pathMatch: 'full'
+  },
+  {
+    path: 'Agreement/AgrmntMgmnt-Paging',
+    component: UcTemplateComponent,
+    canActivate: [TemplateNavigationGuard],
+    data: { destination: '/Agreement/AgrmntMgmt-paging' },
+    pathMatch: 'full'
+  },
   {
     path: 'BREAD/:page',
     component: UcTemplateComponent

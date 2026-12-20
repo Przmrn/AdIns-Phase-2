@@ -1,1 +1,2 @@
-<adins-uctemplate [pageName]="pageName"></adins-uctemplate>
+<div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+<adins-uctemplate [pageName]="pageName" [handler]="handler" [notifyUpdateTable]="notifyUpdateTable"></adins-uctemplate>

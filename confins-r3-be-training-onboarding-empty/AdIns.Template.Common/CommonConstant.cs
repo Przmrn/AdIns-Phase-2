@@ -40,7 +40,7 @@ namespace AdIns.Template.Common
         public const string WF_PARAM_AGREEMENT_NO = "AgreementNo";
         public const string WF_PARAM_STATUS = "Status";
 
-        public const string INTEGRATION_MAPPING_CODE_SLIK_OJK = "MAP_SLIK_AMMAR";
+        public const string INTEGRATION_MAPPING_CODE_SLIK_OJK = "MAP_SLIK_Ammar";
         public const string SYSTEM_FROM = "AIT";
         public const string SEND_SLIK_DATA_EXCHANGE_NAME = "ConnectionStrings:Queues:SendSlikData_Ammar:ExchangeName";
         public const string SEND_SLIK_DATA_ROUTE_KEY = "ConnectionStrings:Queues:SendSlikData_Ammar:RouteKey";

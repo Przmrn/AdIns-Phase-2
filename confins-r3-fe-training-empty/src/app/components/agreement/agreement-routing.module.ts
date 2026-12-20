@@ -4,7 +4,6 @@ import { PathConstant } from '../../shared/PathConstant';
 import { AgrmntPagingComponent } from './agrmnt-paging/agrmnt-paging.component';
 import { AgrmntAddFormComponent } from './agrmnt-add-form/agrmnt-add-form.component';
 import { AgrmntViewComponent } from './agrmnt-view/agrmnt-view.component';
-import { AgrmntEditComponent } from './agrmnt-edit/agrmnt-edit.component';
 import { AgrmntApprovalPagingComponent } from './agrmnt-approval-paging/agrmnt-approval-paging.component';
 import { AgrmntApprovalDetailComponent } from './agrmnt-approval-detail/agrmnt-approval-detail.component';
 import { AgrmntMgmtPagingComponent } from './agrmnt-mgmt-paging/agrmnt-mgmt-paging.component';
@@ -28,11 +27,11 @@ const routes: Routes = [
     component: AgrmntViewComponent,
     data: { title: 'Agreement View' }
   },
-  {
-    path: PathConstant.AGRMNT_EDIT,
-    component: AgrmntEditComponent,
-    data: { title: 'Credit Application Detail' }
-  },
+  // {
+  //   path: PathConstant.AGRMNT_EDIT,
+  //   component: AgrmntApprovalDetailComponent,
+  //   data: { title: 'Credit Application Detail' }
+  // },
   {
     path: PathConstant.AGRMNT_APPROVAL_PAGING,
     component: AgrmntApprovalPagingComponent,
@@ -62,7 +61,7 @@ const routes: Routes = [
     path: PathConstant.COL_INPUT,
     component: ColInputComponent,
     data: { title: 'Collection Activity' }
-  }
+  },
 ];
 
 @NgModule({
