@@ -6,6 +6,7 @@ import { AgrmntAddFormComponent } from './agrmnt-add-form/agrmnt-add-form.compon
 import { AgrmntViewComponent } from './agrmnt-view/agrmnt-view.component';
 import { AgrmntApprovalPagingComponent } from './agrmnt-approval-paging/agrmnt-approval-paging.component';
 import { AgrmntApprovalDetailComponent } from './agrmnt-approval-detail/agrmnt-approval-detail.component';
+import { AgrmntApprovalViewComponent } from './agrmnt-approval-view/agrmnt-approval-view.component';
 import { AgrmntMgmtPagingComponent } from './agrmnt-mgmt-paging/agrmnt-mgmt-paging.component';
 import { PaymentInputComponent } from './payment-input/payment-input.component';
 import { ColPagingComponent } from './col-paging/col-paging.component';
@@ -41,6 +42,11 @@ const routes: Routes = [
     path: PathConstant.AGRMNT_APPROVAL_DETAIL,
     component: AgrmntApprovalDetailComponent,
     data: { title: 'Credit Approval Detail' }
+  },
+  {
+    path: PathConstant.AGRMNT_APPROVAL_VIEW,
+    component: AgrmntApprovalViewComponent,
+    data: { title: 'Credit Approval View' }
   },
   {
     path: PathConstant.AGRMNT_MGMT_PAGING,

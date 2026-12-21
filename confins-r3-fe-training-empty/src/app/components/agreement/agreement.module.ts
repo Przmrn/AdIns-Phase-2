@@ -7,6 +7,7 @@ import { AgrmntAddFormComponent } from './agrmnt-add-form/agrmnt-add-form.compon
 import { AgrmntViewComponent } from './agrmnt-view/agrmnt-view.component';
 import { AgrmntApprovalPagingComponent } from './agrmnt-approval-paging/agrmnt-approval-paging.component';
 import { AgrmntApprovalDetailComponent } from './agrmnt-approval-detail/agrmnt-approval-detail.component';
+import { AgrmntApprovalViewComponent } from './agrmnt-approval-view/agrmnt-approval-view.component';
 import { AgrmntMgmtPagingComponent } from './agrmnt-mgmt-paging/agrmnt-mgmt-paging.component';
 import { PaymentInputComponent } from './payment-input/payment-input.component';
 import { ColPagingComponent } from './col-paging/col-paging.component';
@@ -19,6 +20,7 @@ import { ColInputComponent } from './col-input/col-input.component';
     AgrmntViewComponent, 
     AgrmntApprovalPagingComponent, 
     AgrmntApprovalDetailComponent, 
+    AgrmntApprovalViewComponent,
     AgrmntMgmtPagingComponent, 
     PaymentInputComponent, 
     ColPagingComponent, 

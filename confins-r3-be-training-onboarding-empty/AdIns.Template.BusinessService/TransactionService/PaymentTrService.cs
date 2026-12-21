@@ -62,7 +62,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 string[] arr = { instSchdl.InstSeqNo.ToString(), instSchdl.InstAmt.ToString("N2") };
                 throw new AdInsCustomException(ExceptionConstant.PAYMENT_AMT_INVALID, arr);
             }
-
             PayHistH payHistH = new PayHistH
             {
                 AgrmntId = agrmnt.AgrmntId,
@@ -88,7 +87,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 agrmnt.OsPrincipalAmt = 0;
                 agrmnt.OsInterestAmt = 0;
             }
-
             await repository.SaveChangesAsync();
 
             return new ResInputPaymentObj

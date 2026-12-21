@@ -6,6 +6,7 @@ export class PathConstant {
     public static AGRMNT_EDIT = "Agrmnt-edit";
     public static AGRMNT_APPROVAL_PAGING = "Agrmnt-approval-paging";
     public static AGRMNT_APPROVAL_DETAIL = "Agrmnt-approval-detail";
+    public static AGRMNT_APPROVAL_VIEW = "Agrmnt-approval-view"
     public static AGRMNT_MGMT_PAGING = "AgrmntMgmt-paging";
     public static PAYMENT_INPUT = "Payment-input";
     public static COL_PAGING = "Col-paging";

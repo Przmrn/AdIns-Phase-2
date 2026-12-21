@@ -57,7 +57,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
 
             string debtorNo = await GenerateDebtorNo();
-
             Debtor debtor = new Debtor
             {
                 DebtorNo = debtorNo,
@@ -96,7 +95,6 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             MasterSequence masterSequence = await iMasterSequenceTrObService.GetMasterSequenceForUpdate(CommonConstant.MASTER_SEQ_CODE_DEBTOR_NO);
             masterSequence.SeqNo += 1;
-
             return CommonConstant.DEBTOR_NO_PREFIX + masterSequence.SeqNo.ToString(CommonConstant.DEBTOR_NO_SEQ_FORMAT);
         }
         #endregion

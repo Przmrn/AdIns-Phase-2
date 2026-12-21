@@ -133,7 +133,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                     AssetDetailInfo = item.AssetDetailInfo
                 };
                 repository.Add(agrmntAsset);
-
                 otrAmt += refAssetMaster.AssetPrice;
             }
 
@@ -152,9 +151,9 @@ namespace AdIns.Template.BusinessService.TransactionService
         #region SIMULASI ANGSURAN
         public virtual async Task<ResSimulasiAngsuranObj> SimulasiAngsuran(ReqSimulasiAngsuranObj req)
         {
-            Agrmnt agrmnt = await GetValidAgrmntForFinancial(req.AgrmntId.Value, req.DownpaymentAmt.Value, req.Tenor.Value);
+            Agrmnt agrmnt = await GetValidAgrmntForFinancial(req.AgrmntId, req.DownpaymentAmt, req.Tenor);
 
-            ResSimulasiAngsuranObj result = CalculateSimulasiAngsuran(agrmnt.OtrAmt.Value, req.DownpaymentAmt.Value, req.Tenor.Value, req.InterestRate.Value);
+            ResSimulasiAngsuranObj result = CalculateSimulasiAngsuran(agrmnt.OtrAmt.Value, req.DownpaymentAmt, req.Tenor, req.InterestRate);
             result.AgrmntId = agrmnt.AgrmntId;
             return result;
         }
@@ -227,7 +226,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 string[] arr = { agrmnt.AgrmntNo };
                 throw new AdInsCustomException(ExceptionConstant.AGRMNT_NOT_PAP, arr);
             }
-
             Debtor debtor = await iAgrmntTrObService.GetDebtorById(agrmnt.DebtorId.Value);
 
             int totalInstSchdl = 0;
@@ -245,7 +243,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 string[] arr = { req.Status };
                 throw new AdInsCustomException(ExceptionConstant.APPROVAL_STATUS_INVALID, arr);
             }
-
             await repository.SaveChangesAsync();
 
             if (agrmnt.ContractStat == CommonConstant.CONTRACT_STAT_LIVE)
@@ -351,9 +348,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 string[] arr = { otrAmt.ToString("N0") };
                 throw new AdInsCustomException(ExceptionConstant.DP_AMT_INVALID, arr);
             }
-
             await CheckDpByRule(agrmnt, downpaymentAmt, tenor);
-
             return agrmnt;
         }
 
@@ -396,20 +391,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Tenor = tenor,
                 OtrAmt = otrAmt
             });
-
             ruleObject.RuleDataObjects.Add(CommonConstant.RULE_DATA_OBJ_RESULT_DP, new ResDpRuleObj { Behaviour = "" });
-
             RequestRuleObject reqRule = new RequestRuleObject
             {
                 RequestObject = ruleObject
             };
-
             ResponseRuleObject resRule = await RuleService.ExecuteRuleSet(reqRule, false);
-
             object resultObject = resRule.ReturnObject.RuleDataObjects[CommonConstant.RULE_DATA_OBJ_RESULT_DP];
-
             ResDpRuleObj result = resultObject.Convert<ResDpRuleObj>();
-
             return result;
         }
 
@@ -444,7 +433,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                     OsInterestAmount = RoundAmt(osInterestAmt - (i * interestPerMonth))
                 });
             }
-
             return result;
         }
 
@@ -466,7 +454,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                     InstAmt = agrmnt.InstAmt.Value
                 });
             }
-
             return listInstSchdl;
         }
 
@@ -488,7 +475,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 };
                 repository.Add(instSchdl);
             }
-
             return listInstSchdl.Count;
         }
 
@@ -502,8 +488,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 DebtorNumber = debtor.DebtorNo,
                 NamaDebtor = debtor.FullName,
                 NoKtp = debtor.IdNo,
-                Alamat = debtor.Address + " RT " + debtor.Rt.ToString("D3") + "/RW " + debtor.Rw.ToString("D3")
-                    + ", Kel. " + debtor.Kelurahan + ", Kec. " + debtor.Kecamatan + ", " + debtor.City + " " + debtor.ZipCode,
+                Alamat = debtor.Address + " RT " + debtor.Rt.ToString("D3") + "/RW " + debtor.Rw.ToString("D3") + ", Kel. " + debtor.Kelurahan + ", Kec. " + debtor.Kecamatan + ", " + debtor.City + " " + debtor.ZipCode,
                 BesarGaji = debtor.Income,
                 NomorTelp = debtor.PhoneNumber,
                 Email = debtor.Email,
@@ -554,7 +539,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 RoleCode = CommonConstant.WF_ROLE_CODE,
                 WorkflowParameters = workflowParameters
             };
-
             await newWorkflowService.CreateWorkflow(model);
         }
 

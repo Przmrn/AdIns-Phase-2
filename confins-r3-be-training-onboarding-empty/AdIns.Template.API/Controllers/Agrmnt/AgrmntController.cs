@@ -3,8 +3,10 @@ using AdIns.DataModel.Base;
 using AdIns.Template.DTO.Request.Agrmnt;
 using AdIns.Template.DTO.Response.Agrmnt;
 using AdIns.Template.Interface.TransactionService;
+using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers.Agrmnt

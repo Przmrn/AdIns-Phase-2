@@ -95,7 +95,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 result.TotalInstOverdueAmt += instSchdl.InstAmt;
                 result.TotalLcAmt += lcAmt;
             }
-
             return result;
         }
         #endregion
@@ -176,10 +175,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 colActivity.LcAmt = tagihan.TotalLcAmt;
                 colActivity.TotalPaidAmt = req.PaidAmt.Value;
             }
-
             repository.Add(colActivity);
             await repository.SaveChangesAsync();
-
             return new ResSubmitActivityObj
             {
                 AgrmntId = agrmnt.AgrmntId,
